@@ -167,3 +167,30 @@ button.text:hover { background: transparent; color: var(--ink); text-decoration:
 
 .card a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .card a:hover { color: var(--muted); }
+
+/* A Stack: header strip over its top card (collapsed, with cards fanned behind) or its Tickets (open). */
+.stack-header { display: flex; align-items: center; gap: 4px; min-height: 32px; margin-bottom: 8px; cursor: grab; }
+.stack-header .stack-name { padding: 0 4px; font-size: 16px; text-align: left; overflow-wrap: anywhere; }
+.stack-header .count { margin-left: 0; }
+.stack-header .due { margin: 0 0 0 auto; }
+.stack-top .card {
+  box-shadow: 4px 4px 0 -1px var(--paper), 4px 4px 0 0 var(--ink), 8px 8px 0 -1px var(--paper), 8px 8px 0 0 var(--ink);
+}
+.stack.overlay { cursor: grabbing; }
+.stack-cards { gap: 12px; min-height: 0; padding-left: 12px; border-left: 1px solid var(--ink); }
+.cards li.stack-target .card { outline: 3px solid var(--ink); outline-offset: 3px; }
+.stack-name-form { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; flex: 1; }
+.stack-name-form input {
+  font: inherit;
+  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.stack-name-form input:focus { outline: none; }
+.stack-name-form .error { flex-basis: 100%; }

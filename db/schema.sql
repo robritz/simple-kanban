@@ -16,3 +16,15 @@ CREATE TABLE IF NOT EXISTS tickets (
 
 CREATE INDEX IF NOT EXISTS tickets_board_idx
   ON tickets ("column", position) WHERE archived_at IS NULL;
+
+-- A Stack shares its Column's Positions with loose Tickets.
+CREATE TABLE IF NOT EXISTS stacks (
+  id         uuid PRIMARY KEY,
+  name       text NOT NULL CHECK (length(btrim(name)) BETWEEN 1 AND 60),
+  "column"   ticket_column NOT NULL,
+  position   integer NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- For a Ticket in a Stack, `position` is its place within the Stack.
+ALTER TABLE tickets ADD COLUMN IF NOT EXISTS stack_id uuid REFERENCES stacks (id) ON DELETE SET NULL;
